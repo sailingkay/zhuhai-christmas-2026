@@ -1,6 +1,106 @@
 (function () {
   "use strict";
 
+  document.documentElement.classList.add("js");
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  /* ---------------- SPA view router (top menu + URL hash) ---------------- */
+  var sections = Array.prototype.slice.call(document.querySelectorAll("main > section[id]"));
+  var byId = {};
+  var defaultTitle = document.title;
+  sections.forEach(function (sec) {
+    byId[sec.id] = sec;
+    sec.setAttribute("tabindex", "-1");
+  });
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll(".trip-nav a"));
+
+  function scrollToTop() {
+    var root = document.documentElement;
+    var prev = root.style.scrollBehavior;
+    root.style.scrollBehavior = "auto";
+    window.scrollTo(0, 0);
+    root.style.scrollBehavior = prev;
+  }
+
+  function showView(id, opts) {
+    opts = opts || {};
+    var target = byId[id];
+    if (!target) return false;
+
+    sections.forEach(function (sec) {
+      var active = sec.id === id;
+      sec.classList.toggle("is-active", active);
+      sec.setAttribute("aria-hidden", active ? "false" : "true");
+    });
+    document.body.setAttribute("data-view", id);
+
+    navLinks.forEach(function (a) {
+      var active = a.getAttribute("href") === "#" + id;
+      a.classList.toggle("is-active", active);
+      if (active) {
+        a.setAttribute("aria-current", "page");
+      } else {
+        a.removeAttribute("aria-current");
+      }
+    });
+
+    var heading = target.querySelector("h2");
+    document.title = id === "overview"
+      ? defaultTitle
+      : (heading ? heading.textContent.trim() : id) + "｜珠海聖誕 4 天 3 夜 2026";
+
+    if (opts.scroll !== false) scrollToTop();
+    if (opts.focus) {
+      if (heading) {
+        heading.setAttribute("tabindex", "-1");
+        heading.focus({ preventScroll: true });
+      } else {
+        target.focus({ preventScroll: true });
+      }
+    }
+    return true;
+  }
+
+  navLinks.forEach(function (a) {
+    a.addEventListener("click", function (ev) {
+      var id = (a.getAttribute("href") || "").replace(/^#/, "");
+      if (!byId[id]) return;
+      ev.preventDefault();
+      if (window.location.hash !== "#" + id) {
+        window.history.pushState(null, "", "#" + id);
+      }
+      showView(id, { scroll: true, focus: true });
+      try {
+        a.scrollIntoView({
+          block: "nearest",
+          inline: "center",
+          behavior: reduceMotion.matches ? "auto" : "smooth"
+        });
+      } catch (e) { /* older browsers: ignore */ }
+    });
+  });
+
+  window.addEventListener("hashchange", function () {
+    var id = window.location.hash.replace(/^#/, "");
+    if (byId[id]) showView(id, { scroll: true, focus: true });
+  });
+  window.addEventListener("popstate", function () {
+    var id = window.location.hash.replace(/^#/, "");
+    if (byId[id]) showView(id, { scroll: true, focus: false });
+  });
+
+  Array.prototype.slice.call(document.querySelectorAll('a[href="#top"]')).forEach(function (a) {
+    a.addEventListener("click", function (ev) {
+      ev.preventDefault();
+      scrollToTop();
+    });
+  });
+
+  var initialId = window.location.hash.replace(/^#/, "");
+  if (!byId[initialId]) initialId = "overview";
+  showView(initialId, { scroll: !!byId[window.location.hash.replace(/^#/, "")], focus: false });
+
+  /* ---------------- Departure checklist (localStorage, device only) ---------------- */
   var STORAGE_KEY = "zhuhai-xmas-2026-checklist";
   var checks = Array.prototype.slice.call(document.querySelectorAll(".check-item input[type=checkbox]"));
   if (!checks.length) return;

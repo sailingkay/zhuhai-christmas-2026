@@ -41,6 +41,20 @@ li { margin-bottom: 0.35em; }
 html, body { overflow-x: clip; }
 .day-card, .note-card, .food-card, .taste-card, .option-card, .drive-card, .info-card, .check-group { min-width: 0; }
 
+/* SPA views: only the active section is shown; the top menu switches views via the URL hash. */
+html.js main > .section { display: none; }
+html.js main > .section.is-active { display: block; padding-block: clamp(2.2rem, 4vw, 3.2rem) 0; }
+html.js body:not([data-view="overview"]) .hero { display: none; }
+.section h2:focus { outline: 2px solid var(--coral); outline-offset: 5px; border-radius: 4px; }
+.section h2:focus:not(:focus-visible) { outline: none; }
+@media (prefers-reduced-motion: no-preference) {
+  html.js main > .section.is-active { animation: viewIn 0.26s ease-out both; }
+  @keyframes viewIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
 .skip-link {
   position: absolute; left: 12px; top: -60px; z-index: 100;
   background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 8px;
@@ -112,6 +126,8 @@ html, body { overflow-x: clip; }
   transition: background-color 0.15s ease, color 0.15s ease;
 }
 .trip-nav a:hover { background: rgba(255, 255, 255, 0.12); color: #ffd58a; }
+.trip-nav a.is-active { background: var(--sun); color: var(--ink); }
+.trip-nav a.is-active:hover { background: var(--sun); color: var(--ink); }
 .trip-nav a:focus-visible { outline-color: var(--sun); }
 
 /* ---------- Sections ---------- */
@@ -379,6 +395,8 @@ html, body { overflow-x: clip; }
   :root { --nav-h: 0px; }
   html { scroll-behavior: auto; }
   body { background: #fff; font-size: 11pt; }
+  html.js main > .section { display: block !important; padding-block: 0.8rem 0 !important; animation: none !important; }
+  html.js body .hero { display: block !important; }
   .skip-link, .trip-nav, .checklist-top, .checklist-bottom, .back-top { display: none !important; }
   .hero { min-height: auto; color: #000; background: #fff; display: block; }
   .hero__img, .hero__veil { display: none; }
