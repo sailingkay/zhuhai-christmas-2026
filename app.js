@@ -10,7 +10,6 @@
   var defaultTitle = document.title;
   sections.forEach(function (sec) {
     byId[sec.id] = sec;
-    sec.setAttribute("tabindex", "-1");
   });
   var navLinks = Array.prototype.slice.call(document.querySelectorAll(".trip-nav a"));
 

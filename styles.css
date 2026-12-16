@@ -45,6 +45,7 @@ html, body { overflow-x: clip; }
 html.js main > .section { display: none; }
 html.js main > .section.is-active { display: block; padding-block: clamp(2.2rem, 4vw, 3.2rem) 0; }
 html.js body:not([data-view="overview"]) .hero { display: none; }
+.section:focus, .section:focus-visible { outline: none; }
 .section h2:focus { outline: 2px solid var(--coral); outline-offset: 5px; border-radius: 4px; }
 .section h2:focus:not(:focus-visible) { outline: none; }
 @media (prefers-reduced-motion: no-preference) {
@@ -371,6 +372,43 @@ html.js body:not([data-view="overview"]) .hero { display: none; }
 .check-item input { inline-size: 1.05rem; block-size: 1.05rem; margin-top: 0.28rem; flex: 0 0 auto; accent-color: var(--sea); cursor: pointer; }
 .check-item input:checked + span { color: var(--muted); text-decoration: line-through; text-decoration-color: rgba(91, 115, 121, 0.5); }
 .checklist-bottom { margin-top: 1rem; text-align: right; }
+
+/* ---------- Poster view ---------- */
+.poster-promo {
+  display: grid; grid-template-columns: 150px 1fr; gap: 1.2rem; align-items: center;
+  margin-top: 1.4rem; padding: 0.9rem 1.2rem 0.9rem 0.9rem;
+  background: #fff; border: 1px solid var(--line); border-radius: 20px;
+  box-shadow: var(--shadow); text-decoration: none; color: var(--ink);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+.poster-promo:hover { border-color: var(--sea); color: var(--ink); }
+.poster-promo img {
+  width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover;
+  border-radius: 12px; border: 1px solid var(--line);
+}
+.poster-promo__body { display: flex; flex-direction: column; align-items: flex-start; gap: 0.2rem; min-width: 0; }
+.poster-promo__body .kicker { margin-bottom: 0.1rem; }
+.poster-promo__body strong { font-size: clamp(1.35rem, 1.1rem + 1vw, 1.85rem); font-weight: 900; line-height: 1.25; color: var(--ink); }
+.poster-promo__sub { font-size: 0.9rem; font-weight: 700; color: var(--coral); }
+.poster-promo__text { font-size: 0.9rem; color: var(--ink-2); line-height: 1.65; max-width: 60ch; }
+.poster-promo__cta {
+  margin-top: 0.45rem; font-size: 0.88rem; font-weight: 800; color: var(--sea);
+  border-bottom: 2px solid var(--sun); padding-bottom: 2px;
+}
+.poster-promo:hover .poster-promo__cta { color: var(--coral); border-bottom-color: var(--coral); }
+@media (max-width: 560px) {
+  .poster-promo { grid-template-columns: 104px 1fr; gap: 0.85rem; padding: 0.75rem; }
+  .poster-promo__text { font-size: 0.84rem; }
+}
+.poster-figure { margin: 0 auto; max-width: 860px; text-align: center; }
+.poster-figure a { display: block; cursor: zoom-in; border-radius: 18px; }
+.poster-figure img {
+  width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--line);
+  box-shadow: var(--shadow); background: #fff;
+}
+.poster-figure figcaption { margin-top: 0.85rem; font-size: 0.84rem; color: var(--muted); line-height: 1.65; }
+.poster-actions { text-align: center; margin-top: 1.1rem; }
+.btn-ghost { display: inline-block; text-decoration: none; cursor: pointer; }
 
 /* ---------- Sources / footer ---------- */
 .sources { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 1.25rem 1.4rem; font-size: 0.89rem; color: var(--ink-2); box-shadow: var(--shadow); }
