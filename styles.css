@@ -485,6 +485,8 @@ html.js body:not([data-view="overview"]) .hero { display: none; }
 .gallery-tile figcaption strong { font-size: 0.88rem; color: var(--ink); line-height: 1.45; }
 .gallery-tile figcaption .figcredit { font-size: 0.72rem; color: var(--muted); margin: 0; opacity: 1; }
 .gallery-credit-note { margin-top: 1rem; }
+.food-group-title { font-size: 1.08rem; font-weight: 800; margin: 1.5rem 0 0.65rem; padding-left: 0.75rem; border-left: 4px solid var(--sun); line-height: 1.4; color: var(--ink); }
+.gallery-grid--food { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
 .credits-table { font-size: 0.84rem; }
 .credits-table tbody td:first-child { font-family: var(--font-sans); white-space: normal; }
 .credits-table td:nth-child(2) { min-width: 220px; }

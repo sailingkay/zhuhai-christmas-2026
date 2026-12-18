@@ -99,25 +99,29 @@
   if (!byId[initialId]) initialId = "overview";
   showView(initialId, { scroll: !!byId[window.location.hash.replace(/^#/, "")], focus: false });
 
-  /* ---------------- Gallery filter: all / real / AI ---------------- */
-  var filterBtns = Array.prototype.slice.call(document.querySelectorAll("[data-gallery-filter]"));
-  var galleryTiles = Array.prototype.slice.call(document.querySelectorAll(".gallery-tile"));
-  if (filterBtns.length && galleryTiles.length) {
-    filterBtns.forEach(function (btn) {
+  /* ---------------- Gallery filters: travel gallery + food gallery, scoped ---------------- */
+  function bindFilter(buttonAttr, scopeSelector) {
+    var btns = Array.prototype.slice.call(document.querySelectorAll("[" + buttonAttr + "]"));
+    var scope = document.querySelector(scopeSelector);
+    if (!btns.length || !scope) return;
+    var tiles = Array.prototype.slice.call(scope.querySelectorAll(".gallery-tile"));
+    btns.forEach(function (btn) {
       btn.addEventListener("click", function () {
-        var filter = btn.getAttribute("data-gallery-filter");
-        filterBtns.forEach(function (b) {
+        var filter = btn.getAttribute(buttonAttr);
+        btns.forEach(function (b) {
           var active = b === btn;
           b.classList.toggle("is-active", active);
           b.setAttribute("aria-pressed", active ? "true" : "false");
         });
-        galleryTiles.forEach(function (tile) {
+        tiles.forEach(function (tile) {
           var show = filter === "all" || tile.getAttribute("data-kind") === filter;
           tile.hidden = !show;
         });
       });
     });
   }
+  bindFilter("data-gallery-filter", "#gallery");
+  bindFilter("data-food-filter", "#food");
 
   /* ---------------- Departure checklist (localStorage, device only) ---------------- */
   var STORAGE_KEY = "zhuhai-xmas-2026-checklist";
