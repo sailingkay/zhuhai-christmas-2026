@@ -24,6 +24,7 @@ SPA 風格旅遊指南：頂部固定 menu，按「總覽／行程海報／圖�
 - `index.html` — 單頁網站（13 個 SPA views；不需 build）
 - `styles.css` — 版面、responsive（container queries 令時間表於窄螢幕變卡片）、SPA transition、圖集／徽章／列印樣式
 - `app.js` — hash 路由 SPA、行程圖集＋食市圖集篩選（scoped）、出發清單剔號（localStorage，只存使用者裝置）、列印按鈕
+- `favicon.ico`、`favicon.svg`、`assets/favicon-*.png`、`assets/apple-touch-icon.png`、`assets/icon-192.png`、`assets/icon-512.png`、`site.webmanifest` — 小 icon（深青底、橙紅太陽＋奶油色帆船），用於瀏覽器分頁 favicon、Apple Touch Icon、PWA manifest 及頂部 menu 品牌小圖
 - `assets/` — 100 個引用圖片檔：
   - `real-*.jpg`（24 幅）＋ `food-*.jpg`（25 幅）— 真實實景／食物參考照片，署名及授權見 `real-photo-credits.json` 及網站「資料來源」
   - `ai-*.jpg`（49 幅）— 本機 AI 生成水彩插圖（行程 24 幅＋食物 25 幅）

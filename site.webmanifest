@@ -1,0 +1,15 @@
+{
+  "name": "珠海聖誕 4 天 3 夜｜2026.12.25–28",
+  "short_name": "珠海聖誕 2026",
+  "description": "珠海、橫琴 4 天 3 夜行程・食市推介・自駕泊車指南",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f7f5",
+  "theme_color": "#0f2e3b",
+  "icons": [
+    {"src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}
+  ]
+}

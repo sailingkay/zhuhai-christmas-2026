@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="珠海聖誕 4 天 3 夜">
+  <rect width="64" height="64" rx="14" fill="#0f2e3b"/>
+  <circle cx="41" cy="23" r="13.5" fill="#e0664a"/>
+  <circle cx="38.2" cy="20.2" r="6.2" fill="#f28b5a"/>
+  <rect x="23.2" y="26" width="1.7" height="20" fill="#fbf8f1"/>
+  <path d="M22.4 26 L22.4 43 L11 43 Z" fill="#fbf8f1"/>
+  <path d="M26 31.5 L26 43 L35 43 Z" fill="#d7ebe8"/>
+  <path d="M8.5 45 L40.5 45 L34 52 L14.5 52 Z" fill="#f2b84b"/>
+  <path d="M6 56 Q15 52.5 24 56 T42 56 T58 55" stroke="#2a8b94" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+</svg>

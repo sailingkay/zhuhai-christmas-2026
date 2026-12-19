@@ -121,6 +121,13 @@ html.js body:not([data-view="overview"]) .hero { display: none; }
   overflow-x: auto; scrollbar-width: thin;
   white-space: nowrap;
 }
+.trip-nav__brand {
+  position: sticky; left: 0; z-index: 2;
+  display: inline-flex; align-items: center; flex: 0 0 auto;
+  padding: 0.2rem 0.6rem 0.2rem 0;
+  background: var(--ink);
+}
+.trip-nav__brand img { display: block; width: 28px; height: 28px; border-radius: 7px; }
 .trip-nav a {
   color: #e7f2ef; text-decoration: none; font-size: 0.9rem; font-weight: 600;
   padding: 0.45rem 0.8rem; border-radius: 999px;
