@@ -534,6 +534,19 @@ html.js body:not([data-view="overview"]) .hero { display: none; }
   .map-toolbar .filter-btn { padding: 0.36rem 0.78rem; font-size: 0.82rem; }
 }
 
+/* ---------- Q-version schematic map (desktop + mobile SVG) ---------- */
+.cute-map-card { max-width: 1040px; margin: 0 auto; }
+.cute-map-svg { display: block; width: 100%; height: auto; }
+.cute-map-svg text { font-family: var(--font-sans); }
+.cute-map-svg--mobile { display: none; }
+.cute-map-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1rem 0 0; }
+.cute-map-actions .btn-ghost { margin: 0; }
+@media (max-width: 860px) {
+  .cute-map-card { margin-inline: -0.75rem; }
+  .cute-map-svg--desktop { display: none; }
+  .cute-map-svg--mobile { display: block; }
+}
+
 /* ---------- Print ---------- */
 @media print {
   :root { --nav-h: 0px; }

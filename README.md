@@ -4,6 +4,13 @@ SPA 風格旅遊指南：頂部固定 menu，按「總覽／行程海報／圖�
 
 **網址：** https://sailingkay.github.io/zhuhai-christmas-2026/
 
+## 2026-12-19 更新（v12 Q 版路線圖）
+
+- 新增 SPA 分頁 **「Q版地圖」**（`#cute-map`）：手繪感四色模式化路線圖，奶油色點陣紙底＋圓角外框、深青底金字「BASE 基地」卡、白色站點圓圈、彩色路線 pill、米白車程 pill、右下「車程一覽」綠框＋紫色提示框、指北針及「Q 版模式化路線圖・非按比例」caption。
+- 路線：**Day 1 綠**（香港口岸→珠海公路口岸→酒店→天沐琴台）、**Day 2 橙**（酒店↔長隆海洋王國）、**Day 3 粉紅**（酒店→創新方→勵駿龐都→Pickleball 場地待定，虛線站）、**Day 4 紅**（酒店→橫琴口岸商場→珠海公路口岸→香港口岸，過橋段與綠線並排）。
+- **Responsive**：桌面用橫向 `viewBox 0 0 1000 820` SVG；≤860px 自動切換直向手機大字版 `viewBox 0 0 430 1120`（站名、路線、車程一覽直向排列，唔使左右 scroll；SVG 本身隨螢幕寬度縮放）。兩份 inline SVG 各有獨立 filter id，避免 `display:none` 時 filter 失效。
+- 新增 `assets/cute-map-desktop.svg`、`assets/cute-map-mobile.svg`（inline 版本來源）；工作區生成器 `make_cute_map.py`。互動地圖頁加「睇 Q 版路線圖」按鈕，Q 版頁加返「睇互動地圖」及「睇行程圖集」按鈕。
+
 ## 2026-12-19 更新（v11 行程地圖＋交通時間）
 
 - 新增 SPA 分頁 **「行程地圖」**（`#map`）：互動 Leaflet 地圖（OpenStreetMap 圖磚），9 個行程點、4 日路線，可按「全部路線／Day 1–4」篩選，點擊標記睇地點、行程備註及位置約數提示。
@@ -32,6 +39,7 @@ SPA 風格旅遊指南：頂部固定 menu，按「總覽／行程海報／圖�
 - `styles.css` — 版面、responsive（container queries 令時間表於窄螢幕變卡片）、SPA transition、圖集／徽章／列印樣式
 - `app.js` — hash 路由 SPA、行程圖集＋食市圖集篩選（scoped）、出發清單剔號（localStorage，只存使用者裝置）、列印按鈕
 - `map.js`、`map-data.js`、`vendor/leaflet/` — 行程互動地圖（Leaflet 1.9.4 本地檔案、OpenStreetMap 圖磚）＋OSRM 路線資料；SPA `#map` 分頁
+- `assets/cute-map-desktop.svg`、`assets/cute-map-mobile.svg` — Q 版四色路線圖（桌面／手機版；已 inline 入 `index.html` 的 `#cute-map`，由 `make_cute_map.py` 生成）
 - `favicon.ico`、`favicon.svg`、`assets/favicon-*.png`、`assets/apple-touch-icon.png`、`assets/icon-192.png`、`assets/icon-512.png`、`site.webmanifest` — 小 icon（深青底、橙紅太陽＋奶油色帆船），用於瀏覽器分頁 favicon、Apple Touch Icon、PWA manifest 及頂部 menu 品牌小圖
 - `assets/` — 100 個引用圖片檔：
   - `real-*.jpg`（24 幅）＋ `food-*.jpg`（25 幅）— 真實實景／食物參考照片，署名及授權見 `real-photo-credits.json` 及網站「資料來源」

@@ -1,0 +1,74 @@
+<svg class="cute-map-svg cute-map-svg--mobile" viewBox="0 0 430 1120" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="cm-mobile-title cm-mobile-desc">
+<title id="cm-mobile-title">Q 版行程路線圖（手機）</title>
+<desc id="cm-mobile-desc">直向手機版路線圖：酒店為基地，四色路線往天沐琴台、長隆海洋王國、創新方／勵駿龐都／Pickleball，以及經橫琴口岸商場回港。</desc>
+<defs>
+    <pattern id="cmm-dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.5" fill="#E4D8C1"/></pattern>
+    <filter id="cm-mobile-shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="3" stdDeviation="3.5" flood-color="#15323d" flood-opacity=".14"/></filter>
+  </defs>
+<rect x="8" y="8" width="414" height="1104" rx="24" fill="#FBF7ED" stroke="#E8DCC4" stroke-width="2"/>
+<rect x="8" y="8" width="414" height="1104" rx="24" fill="url(#cmm-dots)" opacity=".85"/>
+<line x1="196" y1="130" x2="196" y2="172" stroke="#102F3D" stroke-width="5" stroke-linecap="round"/>
+<path d="M 382 172 L 300 172 L 196 172 L 78 172 Q 62 172 62 190 L 62 600" fill="none" stroke="#6FA64F" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 196 172 Q 218 184 218 214 L 218 530 Q 218 560 240 575 L 300 635 Q 315 648 315 655" fill="none" stroke="#F2A03D" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 196 172 L 110 270 L 150 435 L 315 435" fill="none" stroke="#EC6A9E" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 196 172 L 255 305 Q 305 310 315 260 Q 325 205 300 181 L 382 181" fill="none" stroke="#E05B4B" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="46" y="30" width="300" height="100" rx="20" fill="#102F3D" filter="url(#cm-mobile-shadow)"/>
+<text x="64" y="56" font-size="11.5" font-weight="700" fill="#F2B84B" text-anchor="start" letter-spacing="0.4">BASE 基地｜酒店・橫琴口岸</text>
+<text x="64" y="86" font-size="24" font-weight="800" fill="#FFFFFF" text-anchor="start">橫琴口岸酒店</text>
+<text x="64" y="108" font-size="11.5" font-weight="500" fill="#B8D0D2" text-anchor="start">Day 1–4 出發／回程基地｜4 個家庭</text>
+<circle cx="382" cy="176" r="9" fill="#fff" stroke="#173A45" stroke-width="4"/>
+<circle cx="300" cy="176" r="9" fill="#fff" stroke="#173A45" stroke-width="4"/>
+<circle cx="62" cy="600" r="8.5" fill="#fff" stroke="#6FA64F" stroke-width="4"/>
+<circle cx="110" cy="270" r="8.5" fill="#fff" stroke="#EC6A9E" stroke-width="4"/>
+<circle cx="150" cy="435" r="8.5" fill="#fff" stroke="#EC6A9E" stroke-width="4"/>
+<circle cx="315" cy="435" r="8.5" fill="#fff" stroke="#EC6A9E" stroke-width="4" stroke-dasharray="4 3"/>
+<circle cx="255" cy="305" r="8.5" fill="#fff" stroke="#E05B4B" stroke-width="4"/>
+<circle cx="315" cy="655" r="8.5" fill="#fff" stroke="#F2A03D" stroke-width="4"/>
+<circle cx="196" cy="172" r="12" fill="#102F3D" stroke="#FFFFFF" stroke-width="3"/><circle cx="196" cy="172" r="3.6" fill="#F2B84B"/>
+<text x="382" y="120" font-size="15" font-weight="800" fill="#173A45" text-anchor="middle">香港口岸</text>
+<text x="382" y="135" font-size="11" font-weight="500" fill="#5E777C" text-anchor="middle">金巴／港車</text>
+<text x="300" y="147" font-size="15" font-weight="800" fill="#173A45" text-anchor="middle">珠海公路口岸</text>
+<text x="300" y="162" font-size="11" font-weight="500" fill="#5E777C" text-anchor="middle">租車店・港車北上</text>
+<text x="84" y="596" font-size="17" font-weight="800" fill="#173A45" text-anchor="start">天沐琴台</text>
+<text x="84" y="614" font-size="11.5" font-weight="500" fill="#5E777C" text-anchor="start">午餐・湖畔半日遊</text>
+<text x="130" y="267" font-size="16" font-weight="800" fill="#173A45" text-anchor="start">創新方</text>
+<text x="130" y="284" font-size="11.5" font-weight="500" fill="#5E777C" text-anchor="start">上午逛街</text>
+<text x="150" y="473" font-size="15" font-weight="800" fill="#173A45" text-anchor="middle">勵駿龐都廣場</text>
+<text x="150" y="491" font-size="11.5" font-weight="500" fill="#5E777C" text-anchor="middle">午餐＋逛街</text>
+<text x="315" y="473" font-size="15" font-weight="800" fill="#173A45" text-anchor="middle">Pickleball 場地</text>
+<text x="315" y="491" font-size="11.5" font-weight="500" fill="#5E777C" text-anchor="middle">待定・假設位置</text>
+<text x="276" y="328" font-size="15" font-weight="800" fill="#173A45" text-anchor="start">橫琴口岸商場</text>
+<text x="276" y="345" font-size="11.5" font-weight="500" fill="#5E777C" text-anchor="start">Day 4 早上・午餐</text>
+<text x="315" y="695" font-size="17" font-weight="800" fill="#173A45" text-anchor="middle">長隆海洋王國</text>
+<text x="315" y="713" font-size="11.5" font-weight="500" fill="#5E777C" text-anchor="middle">Day 2 全日・泊園區</text>
+<rect x="24" y="742" width="382" height="332" rx="18" fill="#FFFDF7" stroke="#E8DCC4" stroke-width="1.6" filter="url(#cm-mobile-shadow)"/>
+<text x="42" y="768" font-size="14.5" font-weight="800" fill="#173A45" text-anchor="start">車程一覽（OSRM 估算・不含過關）</text>
+<rect x="40" y="776.0" width="48" height="22" rx="11" fill="#6FA64F"/>
+<text x="64.0" y="790.96" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">Day 1</text>
+<text x="98" y="793.0" font-size="12.3" font-weight="600" fill="#173A45" text-anchor="start">酒店↔天沐琴台　4.1km・約6分</text>
+<rect x="40" y="799.5" width="48" height="22" rx="11" fill="#F2A03D"/>
+<text x="64.0" y="814.46" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">Day 2</text>
+<text x="98" y="816.5" font-size="12.3" font-weight="600" fill="#173A45" text-anchor="start">酒店↔長隆海洋王國　9.3km・約11分</text>
+<rect x="40" y="823.0" width="48" height="22" rx="11" fill="#EC6A9E"/>
+<text x="64.0" y="837.96" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">Day 3</text>
+<text x="98" y="840.0" font-size="12.3" font-weight="600" fill="#173A45" text-anchor="start">酒店→創新方　5.9km・約7分</text>
+<rect x="40" y="846.5" width="48" height="22" rx="11" fill="#EC6A9E"/>
+<text x="64.0" y="861.46" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">Day 3</text>
+<text x="98" y="863.5" font-size="12.3" font-weight="600" fill="#173A45" text-anchor="start">創新方→勵駿龐都　4.7km・約5分</text>
+<rect x="40" y="870.0" width="48" height="22" rx="11" fill="#EC6A9E"/>
+<text x="64.0" y="884.96" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">Day 3</text>
+<text x="98" y="887.0" font-size="12.3" font-weight="600" fill="#173A45" text-anchor="start">勵駿龐都→Pickleball 待定（假設）</text>
+<rect x="40" y="893.5" width="48" height="22" rx="11" fill="#E05B4B"/>
+<text x="64.0" y="908.46" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">Day 4</text>
+<text x="98" y="910.5" font-size="12.3" font-weight="600" fill="#173A45" text-anchor="start">酒店→橫琴口岸商場　2.8km・約4分</text>
+<rect x="40" y="917.0" width="48" height="22" rx="11" fill="#E05B4B"/>
+<text x="64.0" y="931.96" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">Day 4</text>
+<text x="98" y="934.0" font-size="12.3" font-weight="600" fill="#173A45" text-anchor="start">商場→珠海公路口岸　22.3km・約21分</text>
+<rect x="40" y="940.5" width="48" height="22" rx="11" fill="#E05B4B"/>
+<text x="64.0" y="955.46" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">Day 4</text>
+<text x="98" y="957.5" font-size="12.3" font-weight="600" fill="#173A45" text-anchor="start">珠海口岸↔香港口岸　49.2km・約42分</text>
+<text x="42" y="982" font-size="11.3" font-weight="500" fill="#5E777C" text-anchor="start">過關／候車／泊車／步行另計；金巴日間 5–10 分鐘一班</text>
+<text x="42" y="1001" font-size="11.3" font-weight="500" fill="#5E777C" text-anchor="start">Pickleball 場地未定・酒店座標約數・路線非按比例</text>
+<text x="42" y="1020" font-size="11.3" font-weight="500" fill="#5E777C" text-anchor="start">車程為無交通估算，實際以高德／百度導航為準</text>
+<text x="42" y="1044" font-size="12" font-weight="800" fill="#173A45" text-anchor="start">Q 版模式化路線圖・非按比例</text>
+</svg>
