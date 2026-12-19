@@ -13,6 +13,7 @@
   <link rel="icon" href="assets/favicon-16x16.png" type="image/png" sizes="16x16">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180">
   <link rel="manifest" href="site.webmanifest">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -22,6 +23,7 @@
     <div class="trip-nav__scroll wrap">
       <span class="trip-nav__brand" aria-hidden="true"><img src="assets/favicon-32x32.png" width="24" height="24" alt=""></span>
       <a href="#overview">總覽</a>
+      <a href="#map">行程地圖</a>
       <a href="#poster">行程海報</a>
       <a href="#gallery">圖集</a>
       <a href="#day1">Day 1</a>
@@ -144,6 +146,79 @@
           <span class="poster-promo__cta">睇行程海報</span>
         </span>
       </a>
+    </section>
+
+    <!-- ============ MAP ============ -->
+    <section id="map" class="section">
+      <div class="section__head">
+        <p class="kicker">行程地圖｜交通時間</p>
+        <h2>由香港到橫琴，四天怎樣行。</h2>
+        <p class="section__lead">9 個行程點、4 日路線；按 Day 1–4 睇當日路線，按地圖標記睇地點同備註。行車距離／時間由 OSRM（OpenStreetMap 資料）估算，<strong>唔含交通、過關、候車、泊車及步行時間</strong>；實際以高德／百度導航及現場為準。</p>
+      </div>
+
+      <div class="map-toolbar">
+        <div class="map-toolbar__btns" role="group" aria-label="地圖路線日數">
+          <button type="button" class="filter-btn is-active" data-map-day="all" aria-pressed="true">全部路線</button>
+          <button type="button" class="filter-btn" data-map-day="1" aria-pressed="false">Day 1</button>
+          <button type="button" class="filter-btn" data-map-day="2" aria-pressed="false">Day 2</button>
+          <button type="button" class="filter-btn" data-map-day="3" aria-pressed="false">Day 3</button>
+          <button type="button" class="filter-btn" data-map-day="4" aria-pressed="false">Day 4</button>
+        </div>
+        <div class="map-legend" aria-label="路線顏色">
+          <span><i class="legend-dot" style="background:#176b73"></i>Day 1</span>
+          <span><i class="legend-dot" style="background:#e0664a"></i>Day 2</span>
+          <span><i class="legend-dot" style="background:#d99a1e"></i>Day 3</span>
+          <span><i class="legend-dot" style="background:#6a4c93"></i>Day 4</span>
+        </div>
+      </div>
+
+      <div class="map-wrap">
+        <div id="trip-map" class="trip-map" role="region" aria-label="珠海聖誕行程互動地圖"></div>
+        <p class="map-note">地圖圖磚：© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors｜路線：OSRM demo（OpenStreetMap 資料，2026-12-19 查詢）｜酒店座標約數（中冶口岸大廈一帶）；Pickleball 場地未定，位置及路線為假設（虛線示意）。</p>
+      </div>
+
+      <h3 class="subhead">交通時間一覽</h3>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="交通時間表">
+        <table class="plan-table transit-table">
+          <caption>行車時間為 OSRM 無交通估算（2026-12-19）；「建議預留」已加泊車／步行／假期緩衝，實際以導航為準。</caption>
+          <thead>
+            <tr><th scope="col">路段</th><th scope="col">距離</th><th scope="col">行車估算</th><th scope="col">建議預留</th><th scope="col">備註</th></tr>
+          </thead>
+          <tbody>
+            <tr><td data-label="路段">香港口岸 → 珠海公路口岸（港珠澳大橋）</td><td data-label="距離">49.2 km</td><td data-label="行車估算">42 分鐘</td><td data-label="建議預留">金巴 1–2 小時／港車 1.5–2.5 小時</td><td data-label="備註">金巴日間 5–10 分鐘一班（官網 2026-12-16）；假期過關＋候車另計</td></tr>
+            <tr><td data-label="路段">珠海公路口岸 → 酒店</td><td data-label="距離">17.7 km</td><td data-label="行車估算">15 分鐘</td><td data-label="建議預留">25–35 分鐘</td><td data-label="備註">取車／行李／市區交通；的士同自駕相若</td></tr>
+            <tr><td data-label="路段">酒店 → 天沐琴台</td><td data-label="距離">4.1 km</td><td data-label="行車估算">6 分鐘</td><td data-label="建議預留">15–20 分鐘</td><td data-label="備註">泊車＋步行；Day 1 往返</td></tr>
+            <tr><td data-label="路段">酒店 → 長隆海洋王國</td><td data-label="距離">9.3 km</td><td data-label="行車估算">11 分鐘</td><td data-label="建議預留">25–30 分鐘</td><td data-label="備註">泊車＋入園步行；Day 2 往返</td></tr>
+            <tr><td data-label="路段">酒店 → 創新方</td><td data-label="距離">5.9 km</td><td data-label="行車估算">7 分鐘</td><td data-label="建議預留">15 分鐘</td><td data-label="備註">泊商場停車場</td></tr>
+            <tr><td data-label="路段">創新方 → 勵駿龐都廣場</td><td data-label="距離">4.7 km</td><td data-label="行車估算">5 分鐘</td><td data-label="建議預留">10–15 分鐘</td><td data-label="備註">兩個商場唔一定同一停車場</td></tr>
+            <tr><td data-label="路段">勵駿龐都廣場 → Pickleball 場地</td><td data-label="距離">場地待定</td><td data-label="行車估算">—</td><td data-label="建議預留">10–20 分鐘（假設）</td><td data-label="備註">場地未訂；地圖位置為假設、虛線示意</td></tr>
+            <tr><td data-label="路段">酒店 → 橫琴口岸商場</td><td data-label="距離">2.8 km</td><td data-label="行車估算">4 分鐘</td><td data-label="建議預留">10 分鐘</td><td data-label="備註">泊車＋步行</td></tr>
+            <tr><td data-label="路段">橫琴口岸商場 → 珠海公路口岸</td><td data-label="距離">22.3 km</td><td data-label="行車估算">21 分鐘</td><td data-label="建議預留">30–40 分鐘</td><td data-label="備註">假期車流；租車家庭入油</td></tr>
+            <tr><td data-label="路段">珠海公路口岸 → 香港口岸</td><td data-label="距離">49.2 km</td><td data-label="行車估算">42 分鐘</td><td data-label="建議預留">金巴 1–1.5 小時／港車 1–1.5 小時</td><td data-label="備註">過關另計；金巴日間 5–10 分鐘一班</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="day-notes">
+        <div class="note-card">
+          <h3>過關／候車時間（另計）</h3>
+          <ul>
+            <li><strong>金巴：</strong>香港口岸↔珠海公路口岸；日間 08:00–23:59 每 5–10 分鐘一班（官網 2026-12-16）；車程約 40–45 分鐘，加兩地過關／候車預留 1–2 小時。</li>
+            <li><strong>港車北上：</strong>自駕過橋約 45–60 分鐘，假期過關＋過橋預留 1.5–2.5 小時；12/25 去程、12/28 回程都要核對預約時段。</li>
+            <li><strong>泊車：</strong>每個景點／商場泊車＋步行預留 10–20 分鐘；泊完影低樓層／區域／柱號。</li>
+            <li><strong>園區步行：</strong>長隆園區大，場館之間步行時間另計；預留睇表演／巡遊時間。</li>
+          </ul>
+        </div>
+        <div class="note-card note-card--planb">
+          <h3>路線備註</h3>
+          <ul>
+            <li>酒店座標約數（中冶口岸大廈一帶）；導航請用酒店全名「Center·楓雨高空雲端·Macau View雅居（珠海橫琴口岸店）」。</li>
+            <li>Pickleball 場地未訂 → 地圖上位置為假設（橫琴口岸附近），Day 3 相關路段以虛線示意，車程待確認。</li>
+            <li>Day 4 由橫琴口岸商場去珠海公路口岸，預留 30–40 分鐘（假期車流＋入油）。</li>
+            <li>全部時間只作規劃，實際以官方 App／導航／現場為準。</li>
+          </ul>
+        </div>
+      </div>
     </section>
 
     <!-- ============ DAY 1 ============ -->
@@ -1389,6 +1464,7 @@
       <div class="sources">
         <ul>
           <li><strong>金巴班次：</strong>港珠澳大橋穿梭巴士官網 <a href="https://www.hzmbus.com/" target="_blank" rel="noopener">hzmbus.com</a>（班次信息，查閱 2026-12-16）；購票入口 <a href="https://i.hzmbus.com" target="_blank" rel="noopener">i.hzmbus.com</a>。班次或會調整，以官網當日公佈為準。</li>
+          <li><strong>行程地圖及交通時間：</strong>地圖圖磚 © OpenStreetMap contributors（ODbL）；路線幾何及行車距離／時間由 OSRM demo（OpenStreetMap 資料）於 2026-12-19 估算，<strong>不含交通、過關、候車、泊車及步行時間</strong>；酒店座標為中冶口岸大廈一帶約數，Pickleball 場地位置及相關路線為假設。實際路線、車程及車位以高德／百度導航、官方 App 及現場為準。</li>
           <li><strong>長隆海洋王國餐廳資料：</strong>官網「餐飲與購物」頁 <a href="https://www.chimelong.com/zh/oceankingdom/foodshopping/" target="_blank" rel="noopener">chimelong.com/zh/oceankingdom/foodshopping</a>（查閱 2026-12-16）；樂園 <a href="https://www.chimelong.com/zh/oceankingdom/" target="_blank" rel="noopener">官方首頁</a>、客服 400-883-0083。各餐廳營業時間以現場為準；當日開放時間、巡遊／煙花時間、票價、入園預約要求出發前用官方網站／App 查。</li>
           <li><strong>酒店、餐廳（商場／海鮮街）、Pickleball 場地：</strong>本頁只列區位同食法，<strong>冇虛構店名、電話或價錢</strong>；實際餐廳名單、營業時間、收費、泊車及接送安排請用官方渠道／大眾點評／美團／酒店前台確認。</li>
           <li><strong>預算：</strong>全部係估算（2026-12-16 假設），匯率 CNY 1 ≈ HK$1.1，未計租車費、已訂酒店及門票、購物。不是報價。</li>
@@ -1854,6 +1930,9 @@
     </div>
   </footer>
 
+  <script src="vendor/leaflet/leaflet.js" defer></script>
+  <script src="map-data.js" defer></script>
+  <script src="map.js" defer></script>
   <script src="app.js" defer></script>
 </body>
 </html>

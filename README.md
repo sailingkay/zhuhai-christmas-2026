@@ -4,6 +4,13 @@ SPA 風格旅遊指南：頂部固定 menu，按「總覽／行程海報／圖�
 
 **網址：** https://sailingkay.github.io/zhuhai-christmas-2026/
 
+## 2026-12-19 更新（v11 行程地圖＋交通時間）
+
+- 新增 SPA 分頁 **「行程地圖」**（`#map`）：互動 Leaflet 地圖（OpenStreetMap 圖磚），9 個行程點、4 日路線，可按「全部路線／Day 1–4」篩選，點擊標記睇地點、行程備註及位置約數提示。
+- 新增 **「交通時間一覽」** 表：10 條路段嘅距離、OSRM 行車估算、建議預留時間（已加泊車／步行／假期緩衝）及備註；另列金巴班次、港車北上過關／候車時間另計。
+- 路線幾何及行車時間由 **OSRM demo（OpenStreetMap 資料）** 於 2026-12-19 查詢；不含交通、過關、候車、泊車及步行時間。酒店座標用中冶口岸大廈一帶約數；Pickleball 場地未定，位置及相關路線為假設（虛線示意），車程待確認。實際以高德／百度導航、官方 App 及現場為準。
+- 新增檔案：`map.js`（Leaflet 初始化、路線／標記／日數 filter、SPA resize）、`map-data.js`（9 個點、8 段 OSRM 路線幾何及時間）、`vendor/leaflet/`（Leaflet 1.9.4 JS/CSS/images，本地 vendor）；`app.js` 切換至 `#map` 時初始化及 invalidateSize。
+
 ## 2026-12-19 更新（v10 食市相片牆）
 
 - **「食市推介」加入 50 幅相片／插圖**：25 幅真實食物／餐廳／街市參考（Wikimedia Commons，CC／CC0，逐張署名）＋25 幅本機 AI 生成水彩食物插圖，**50 : 50**。
@@ -24,6 +31,7 @@ SPA 風格旅遊指南：頂部固定 menu，按「總覽／行程海報／圖�
 - `index.html` — 單頁網站（13 個 SPA views；不需 build）
 - `styles.css` — 版面、responsive（container queries 令時間表於窄螢幕變卡片）、SPA transition、圖集／徽章／列印樣式
 - `app.js` — hash 路由 SPA、行程圖集＋食市圖集篩選（scoped）、出發清單剔號（localStorage，只存使用者裝置）、列印按鈕
+- `map.js`、`map-data.js`、`vendor/leaflet/` — 行程互動地圖（Leaflet 1.9.4 本地檔案、OpenStreetMap 圖磚）＋OSRM 路線資料；SPA `#map` 分頁
 - `favicon.ico`、`favicon.svg`、`assets/favicon-*.png`、`assets/apple-touch-icon.png`、`assets/icon-192.png`、`assets/icon-512.png`、`site.webmanifest` — 小 icon（深青底、橙紅太陽＋奶油色帆船），用於瀏覽器分頁 favicon、Apple Touch Icon、PWA manifest 及頂部 menu 品牌小圖
 - `assets/` — 100 個引用圖片檔：
   - `real-*.jpg`（24 幅）＋ `food-*.jpg`（25 幅）— 真實實景／食物參考照片，署名及授權見 `real-photo-credits.json` 及網站「資料來源」

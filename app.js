@@ -48,6 +48,10 @@
       ? defaultTitle
       : (heading ? heading.textContent.trim() : id) + "｜珠海聖誕 4 天 3 夜 2026";
 
+    if (window.TripMap) {
+      if (id === "map") window.TripMap.ensure();
+      else window.TripMap.invalidate();
+    }
     if (opts.scroll !== false) scrollToTop();
     if (opts.focus) {
       if (heading) {
